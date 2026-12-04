@@ -1,6 +1,6 @@
 # MapTiler 3D Models Changelog
 
-## Next
+## 5.0.0-rc.1
 
 ## ⚠️ Breaking Changes
 - Requires `@maptiler/sdk` v5 (MapLibre GL JS v6). The `@maptiler/sdk` peer dependency is now `^5.0.0`.
