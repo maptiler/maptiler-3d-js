@@ -45,6 +45,13 @@ jobs:
         run: exit 1
 
         id: check-build-status
+      # Everything in `build` is uploaded to the CDN: fail before publishing anything if a bundle is missing
+      - name: Check CDN bundles
+        run: |
+          for file in maptiler-3d.umd.min.js maptiler-3d.min.mjs; do
+            test -s "build/$file" || { echo "::error::build/$file is missing"; exit 1; }
+          done
+
       - name: Publish NPM package (regular)
         if: "!github.event.release.prerelease"
         run: |
