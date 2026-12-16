@@ -16,6 +16,9 @@ test("reports no intersection when items are apart", async ({ page }) => {
     page,
   });
 
+  // The fixture sets __pageObjects after the GLB model loads, which can be after the first map idle event.
+  await page.waitForFunction(() => !!window.__pageObjects?.itemTwo, undefined, { timeout: 10000 });
+
   const hasIntersection = await page.evaluate(() => {
     const { itemOne, itemTwo } = window.__pageObjects as {
       itemOne: { intersects: (other: unknown, precision: string) => boolean };
@@ -34,6 +37,9 @@ test("reports intersection when items overlap and changes mesh colour", async ({
     page,
     debug: true,
   });
+
+  // The fixture sets __pageObjects after the GLB model loads, which can be after the first map idle event.
+  await page.waitForFunction(() => !!window.__pageObjects?.itemTwo, undefined, { timeout: 10000 });
 
   await page.exposeFunction(
     "notifyScreenshotStateReady",
