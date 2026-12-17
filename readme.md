@@ -39,8 +39,10 @@ With this [MapTiler SDK](https://docs.maptiler.com/sdk-js) module, you can add 3
 From NPM and using the ES module, in a terminal, in your project:
 
 ```shell
-npm install @maptiler/3d
+npm install @maptiler/3d @maptiler/sdk
 ```
+
+`@maptiler/3d` requires `@maptiler/sdk` v5 or later as a peer dependency.
 
 Then to import:
 
@@ -53,7 +55,26 @@ import * as maptiler3d from "@maptiler/3d";
 From CDN and using the UMD bundle, in the `<head></head>` section of your HTML file:
 
 ```html
-<script src="https://cdn.maptiler.com/maptiler-3d/<VERSION>/maptiler-3d.umd.js"></script>
+<script src="https://cdn.maptiler.com/maptiler-3d/<VERSION>/maptiler-3d.umd.min.js"></script>
+```
+
+The UMD bundle expects the MapTiler SDK v5 UMD bundle to be loaded first. See the [MapTiler SDK changelog](https://github.com/maptiler/maptiler-sdk-js/blob/main/CHANGELOG.md) for the MapLibre worker files and CSP directives (`worker-src 'self' blob: https://cdn.maptiler.com`) that SDK v5 needs.
+
+Or from CDN and using the ES module bundle. It imports `@maptiler/sdk`, so an import map points it to the SDK's own ES module bundle, which the page imports as well:
+
+```html
+<link href="https://cdn.maptiler.com/maptiler-sdk-js/<SDK_VERSION>/maptiler-sdk.css" rel="stylesheet" />
+<script type="importmap">
+  {
+    "imports": {
+      "@maptiler/sdk": "https://cdn.maptiler.com/maptiler-sdk-js/<SDK_VERSION>/maptiler-sdk.min.mjs"
+    }
+  }
+</script>
+<script type="module">
+  import { config, Map } from "@maptiler/sdk";
+  import { Layer3D } from "https://cdn.maptiler.com/maptiler-3d/<VERSION>/maptiler-3d.min.mjs";
+</script>
 ```
 
 To generate the typedoc documentation and serve them locally:
@@ -608,6 +629,18 @@ We love contributions from the community! Whether it's bug reports, feature requ
 - Ensure your code follows our style guidelines
 - Give your pull request a clear, descriptive summary
 - Open a Pull Request with a comprehensive description
+
+### Run the demos
+
+1. Create a `.env.local` file at the root of the repo (git ignores it) with your MapTiler API key: `VITE_MAPTILER_API_KEY=YOUR_KEY`.
+2. Run `npm run dev`.
+3. Open one of the printed URLs.
+
+Instead of `.env.local`, you can add `?key=YOUR_KEY` to a demo URL once, and the browser stores the key for all demos. If several keys are set, the demos use the first of: the key in `.env.local`, the key stored in the browser, the `key` URL parameter.
+
+### Releasing
+
+The version in `package.json` is a placeholder (`0.0.0-PLACEHOLDER`). Creating a GitHub release sets the version from the release tag (e.g. `v4.1.0`) before building and publishing to npm and the CDN. Mark the release as a pre-release to publish it under the npm `next` tag.
 
 ### E2E Testing
 

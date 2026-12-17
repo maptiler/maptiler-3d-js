@@ -1,7 +1,7 @@
 import "@maptiler/sdk/style.css";
 import { Map, MapStyle, config } from "@maptiler/sdk";
 import { addPerformanceStats, setupMapTilerApiKey } from "./demo-utils";
-import { AltitudeReference, Layer3D } from "../../src";
+import { AltitudeReference, Layer3D } from "../../src/maptiler-3d";
 import GUI from "lil-gui";
 
 setupMapTilerApiKey({ config });
@@ -84,11 +84,11 @@ const map = new Map({
   gui.add(guiObj, "projection", ["mercator", "globe"]).onChange((projection) => {
     switch (projection) {
       case "mercator":
-        map.enableMercatorProjection();
+        map.setProjection("mercator");
         break;
 
       case "globe":
-        map.enableGlobeProjection();
+        map.setProjection("globe");
         break;
 
       default:
